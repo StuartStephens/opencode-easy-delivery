@@ -1,0 +1,85 @@
+Help the team agree on how a change gets from a request to a draft PR. The
+agreement is shared project policy; it isn't a checklist for one person's machine.
+
+Find the worktree root. Read existing `.opencode/delivery.yaml`, repository
+guidance, contribution and onboarding docs, PR templates, CI definitions,
+promotion rules, tests and demo tooling. Explain discovered facts separately
+from proposed rules. Ask whether the requester is the maintainer or needs a
+proposal for one. Resolve gaps in small batches using concrete examples:
+
+- Where does the story live? Which details and approvals make it ready?
+- Which implementation patterns or guidance should contributors follow?
+- What integrations are needed to read stories, run checks and publish PRs?
+  Record each capability, required/optional status, approved MCP server or
+  CLI, and allowed fallback. Don't assume GitHub, Azure DevOps or any
+  particular provider. Confirm access with a permission-appropriate read of a
+  known artifact; configuration presence isn't proof of access. Identify a
+  missing integration, a sign-in requirement, or missing project permission
+  separately. Offer to configure the approved MCP with consent; use the user's
+  installed OpenCode MCP commands. For OAuth, let the user sign in via `/mcps`.
+  Never collect or commit credentials.
+- Which environments and promotion steps lead to production? Document the
+  trigger, checks, approver, owner and actions permitted in each environment.
+  A production stage in the diagram doesn't authorize a deployment.
+- Which commands or CI jobs must execute? If coverage is required, specify the
+  metric, scope, threshold and measurement command. Which steps are human-run?
+- What proof is useful for each change type? Specify inputs, expected observable
+  results, capture method and reviewer-accessible storage. Offer video, preview,
+  transcript or test instructions according to the audience.
+- Where does the draft go? Which story links, template sections, evidence and
+  reviewers are required? Where is the supported environment setup guide?
+
+Use the version 1 layout below for new agreements. Treat valid existing v1
+agreements without the optional `integrations` and `environment_setup` fields
+as usable unless the story actually depends on missing information. Unknown
+versions require maintainer review. Replace examples with confirmed facts; use
+empty lists or null for intentionally inapplicable fields.
+
+```yaml
+version: 1
+intake:
+  sources: [conversation]
+  required: [goal, observable outcome]
+  approval: requester
+implementation:
+  guidance: [CONTRIBUTING.md]
+environment_setup:
+  guide: README.md
+  success: CLI prints its version
+integrations:
+  - capability: open draft pull requests
+    required: true
+    connection: authenticated GitHub CLI
+    fallback: null
+environments:
+  - {name: local, allowed_actions: [build, test, demo]}
+  - {name: production, allowed_actions: []}
+pipeline:
+  - from: local
+    to: production
+    trigger: maintainer approves release after merge
+    steps: [release CI publishes package]
+    checks: [test suite passes]
+    approver: maintainer
+    owner: release team
+verification:
+  execute:
+    - {environment: local, command: "cargo test", expected: "exit 0"}
+  coverage: null
+  manual: []
+evidence: [test summary]
+change_rules:
+  - when: user-visible CLI behavior changes
+    require: [transcript of the changed command, replay instructions]
+draft_pr:
+  host: GitHub
+  target: main
+  reviewers: [maintainer]
+  required: [confirmed request, acceptance results, review steps]
+```
+
+Show what a draft PR for the original story would contain. Show a diff for
+revisions. Ask for explicit maintainer approval before saving; otherwise return
+the proposal and pause. Write the approved agreement in the feature worktree
+(or a setup branch for a setup-only request) and include it for review. Resume
+the original request there. Never relax checks silently to get a story through.

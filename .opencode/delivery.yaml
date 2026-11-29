@@ -1,0 +1,50 @@
+version: 1
+intake:
+  sources: [conversation, GitHub issue]
+  required: [user goal, observable acceptance criteria]
+  approval: requester
+implementation:
+  guidance: [README.md]
+environment_setup:
+  guide: README.md
+  success: Packaged Easy Builder and three skills load in an isolated OpenCode profile
+integrations:
+  - capability: publish draft pull requests
+    required: true
+    connection: GitHub CLI or GitHub MCP with access to this repository
+    fallback: return prepared PR text and report publication blocked
+environments:
+  - {name: local, allowed_actions: [develop, pack, test]}
+  - {name: GitHub, allowed_actions: [push feature branch, open draft PR, inspect CI]}
+  - {name: npm, allowed_actions: []}
+pipeline:
+  - from: local
+    to: GitHub
+    trigger: feature branch and draft PR
+    steps: [pack and run isolated-profile verification]
+    checks: [Verify package passes]
+    approver: maintainer
+    owner: maintainer
+  - from: GitHub
+    to: npm
+    trigger: maintainer merges Release Please PR
+    steps: [verify package, create tag and GitHub Release, publish tagged package via OIDC]
+    checks: [version matches tag, trusted publisher configured]
+    approver: maintainer
+    owner: maintainer
+verification:
+  execute:
+    - {environment: local, command: npm test, expected: clean install/update/remove smoke test passes}
+  coverage: null
+  manual: [try a representative user request from the README]
+evidence: [test summary, review steps]
+change_rules:
+  - when: agent or skill behavior changes
+    require: [representative prompt, previous and expected responses, actual observation or not-run reason]
+  - when: packaging or upgrade behavior changes
+    require: [isolated install and upgrade evidence, preserved user configuration]
+draft_pr:
+  host: GitHub
+  target: main
+  reviewers: [maintainer]
+  required: [confirmed request, acceptance results, review steps, open blockers]
