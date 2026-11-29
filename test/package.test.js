@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile, spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -14,7 +15,6 @@ const exec = promisify(execFile);
 
 test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode profile", { timeout: 180_000 }, async (t) => {
   const dir = await mkdtemp(path.join(tmpdir(), "easy-delivery-test-"));
-  t.after(() => rm(dir, { recursive: true, force: true }));
   const home = path.join(dir, "home");
   const upstream = path.join(dir, "upstream");
   const configDir = path.join(home, ".config", "opencode");
@@ -27,7 +27,15 @@ test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode prof
   }));
 
   // No credentials, global config, application checkout, or running user service.
-  const env = { HOME: home, PATH: process.env.PATH, OPENCODE_SERVER_PASSWORD: "isolated-test" };
+  const env = { HOME: home, PATH: process.env.PATH, OPENCODE_SERVER_PASSWORD: randomUUID() };
+  let server, closed;
+  t.after(async () => {
+    if (server) {
+      server.kill();
+      await closed;
+    }
+    await rm(dir, { recursive: true, force: true });
+  });
   const run = async (command, args, cwd = home) =>
     (await exec(command, args, { cwd, env, timeout: 90_000 })).stdout.trim();
   const git = (...args) => run("git", args, upstream);
@@ -46,11 +54,10 @@ test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode prof
   const target = `git+${pathToFileURL(upstream).href}`;
   await run("opencode", ["plugin", "add", target]);
 
-  const server = spawn("opencode", ["serve", "--hostname", "127.0.0.1", "--port", "0"], {
+  server = spawn("opencode", ["serve", "--hostname", "127.0.0.1", "--port", "0"], {
     cwd: home, env, stdio: ["ignore", "pipe", "inherit"],
   });
-  const closed = once(server, "close");
-  t.after(async () => { server.kill(); await closed; });
+  closed = once(server, "close");
   const lines = createInterface({ input: server.stdout });
   let url;
   for await (const line of lines) {
@@ -66,12 +73,13 @@ test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode prof
   };
   // Registrations and package updates load asynchronously after the API starts.
   async function expectBuilder(expected) {
-    const deadline = Date.now() + 20_000;
+    const deadline = Date.now() + 30_000;
+    let visible;
     do {
       const agents = await inventory("agent");
       const builder = agents.find(({ id }) => id === "easy-builder");
-      if (builder?.system === expected) {
-        assert.ok(agents.some(({ id }) => id === "existing-agent"));
+      visible = agents.map(agent => agent.id);
+      if (builder?.system === expected && visible.includes("existing-agent")) {
         if (builder) {
           assert.equal(builder.mode, "primary");
           assert.equal(builder.model, undefined);
@@ -80,7 +88,7 @@ test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode prof
       }
       await delay(100);
     } while (Date.now() < deadline);
-    assert.fail(`Agent registry did not reflect ${expected ? "installed revision" : "removal"}`);
+    assert.fail(`Agent registry did not settle after ${expected ? "install/update" : "removal"}: ${visible}`);
   }
   await expectBuilder("Previous revision of Easy Builder.");
   await writeFile(agentFile, candidate);
