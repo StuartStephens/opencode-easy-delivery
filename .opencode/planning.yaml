@@ -1,0 +1,23 @@
+version: 1
+destination:
+  type: chat-only
+  project: null
+  location: null
+  fields: {}
+context_sources:
+  - {type: repository, location: README.md}
+  - {type: repository, location: agents/}
+  - {type: repository, location: skills/}
+story_definition: default
+test_cases:
+  required: false
+  location: null
+  story_link: null
+functional_guides:
+  required: false
+  location: null
+  organization: null
+review:
+  draft_in: chat
+  approver: requester
+  publish: after explicit approval

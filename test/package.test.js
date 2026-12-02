@@ -48,7 +48,10 @@ test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode prof
   // update before we have any released versions on the public registry.
   const agentFile = path.join(upstream, "agents", "easy-builder.md");
   const candidate = await readFile(agentFile, "utf8");
+  const plannerFile = path.join(upstream, "agents", "easy-planner.md");
+  const planner = await readFile(plannerFile, "utf8");
   await writeFile(agentFile, "Previous revision of Easy Builder.");
+  await writeFile(plannerFile, "Previous revision of Easy Planner.");
   await git("add", ".");
   await git("commit", "-qm", "Previous revision");
   const target = `git+${pathToFileURL(upstream).href}`;
@@ -72,29 +75,34 @@ test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode prof
     return (await response.json()).data;
   };
   // Registrations and package updates load asynchronously after the API starts.
-  async function expectBuilder(expected) {
+  async function expectAgents(builderSystem, plannerSystem) {
     const deadline = Date.now() + 30_000;
     let visible;
     do {
       const agents = await inventory("agent");
       const builder = agents.find(({ id }) => id === "easy-builder");
+      const planner = agents.find(({ id }) => id === "easy-planner");
       visible = agents.map(agent => agent.id);
-      if (builder?.system === expected && visible.includes("existing-agent")) {
-        if (builder) {
-          assert.equal(builder.mode, "primary");
-          assert.equal(builder.model, undefined);
+      const ready = builderSystem === undefined
+        ? !builder && !planner
+        : builder?.system === builderSystem && planner?.system === plannerSystem;
+      if (ready && visible.includes("existing-agent")) {
+        for (const agent of [builder, planner].filter(Boolean)) {
+          assert.equal(agent.mode, "primary");
+          assert.equal(agent.model, undefined);
         }
         return;
       }
       await delay(100);
     } while (Date.now() < deadline);
-    assert.fail(`Agent registry did not settle after ${expected ? "install/update" : "removal"}: ${visible}`);
+    assert.fail(`Agent registry did not settle after ${builderSystem ? "install/update" : "removal"}: ${visible}`);
   }
-  await expectBuilder("Previous revision of Easy Builder.");
+  await expectAgents("Previous revision of Easy Builder.", "Previous revision of Easy Planner.");
   await writeFile(agentFile, candidate);
+  await writeFile(plannerFile, planner);
   await git("commit", "-qam", "Release candidate");
   await run("opencode", ["plugin", "update", target, "--server", url]);
-  await expectBuilder(candidate);
+  await expectAgents(candidate, planner);
 
   const installedSkills = await inventory("skill");
   const ids = ["workflow-setup", "environment-setup", "agent-update"];
@@ -103,7 +111,7 @@ test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode prof
     assert.equal(installedSkills.find(skill => skill.id === id)?.content, expected);
   }
   await run("opencode", ["plugin", "remove", target]);
-  await expectBuilder(undefined);
+  await expectAgents(undefined, undefined);
   assert.ok(!(await inventory("skill")).some(skill => ids.includes(skill.id)));
   const config = JSON.parse(await readFile(configPath, "utf8"));
   assert.equal(config.default_agent, "plan");

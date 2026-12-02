@@ -12,8 +12,11 @@ they can make. Keep the original story throughout setup, implementation and revi
    or a maintainer wants to change it. If the requester wants to run the app
    or needs an environment to verify a change, use `environment-setup`.
    Reuse existing approved rules without repeating the setup interview.
-3. Read the story from its authoritative source and check required integrations
-   and access. Use the project's approved fallback or report the specific blocker.
+3. If given an approved planning handoff, read the linked story and artifacts
+   (or use the approved chat text). Reuse the confirmed business criteria;
+   ask only about gaps or delivery-specific decisions. No planning setup is
+   required. Read the story from its authoritative source and check required
+   integrations and access. Use the project's approved fallback or report the specific blocker.
    Apply intake and change-type rules. Confirm the observable acceptance criteria,
    planned proof and scope before coding. Don't make a requester answer technical
    questions you can resolve from the repo.

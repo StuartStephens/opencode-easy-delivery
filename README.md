@@ -1,6 +1,9 @@
 # OpenCode Easy Delivery
 
-Give **Easy Builder** a story. It helps you agree on what success looks like,
+Give **Easy Planner** an idea or an existing story ID. It drafts a tester-ready
+user story and shows you any linked test cases or process guide changes before
+publishing. Give **Easy Builder** an approved story when you want to deliver it.
+It helps you agree on what success looks like,
 implements the change in your repository, verifies it using your team's rules,
 and hands you a **draft pull request** with the evidence you asked for.
 
@@ -24,12 +27,33 @@ npm release, use this instead. Choose **one** install source:
 opencode plugin add github:StuartStephens/opencode-easy-delivery
 ```
 
-From the application repo, select **Easy Builder** in an interactive OpenCode
-session and describe the outcome you want. For a read-only first look:
+From the application repo, select **Easy Planner** or **Easy Builder** in an
+interactive OpenCode session. They come in the same install. To author a story
+without changing any files or work items:
+
+```text
+opencode run --agent easy-planner "Draft only, in chat: as a support analyst I need export dates to include their time zone so I can compare incidents. Do not publish or start delivery."
+```
+
+For a read-only first look at delivery:
 
 ```text
 opencode run --agent easy-builder "Check whether this project is configured. What should I do first? Don't edit files or publish anything."
 ```
+
+### Two independent workflows
+
+| Select | Agreement at the repository root | Outcome |
+| --- | --- | --- |
+| Easy Planner (`easy-planner`) | `.opencode/planning.yaml` | A reviewed story in chat, Azure DevOps (via its MCP), Jira, or a repository document. Separate cases and functional guides are independent project policies. Every story has testing instructions. |
+| Easy Builder (`easy-builder`) | `.opencode/delivery.yaml` | Implemented changes, verification and a draft PR under the project's delivery rules. |
+
+Ask **“Set up planning for this repository”** or **“Set up delivery”** to use
+the same Workflow Setup skill. A maintainer approves each agreement independently.
+If planning is unconfigured during a draft-only session, setup is proposed in
+chat. Story authors do not need the application installed. When you want to
+deliver an approved story, give Easy Builder the story link/ID and linked
+artifacts, or paste the approved chat handoff. Story approval does not start it.
 
 | Ask Easy Builder | What happens |
 | --- | --- |
@@ -72,13 +96,14 @@ npm test
 
 The smoke test packs the actual distributable, uses disposable Git revisions
 as a package source, and exercises OpenCode's install, update and removal in
-an isolated profile. It checks the loaded agent, all three skill bodies and an
+an isolated profile. It checks both primary agents, all three skill bodies and an
 unrelated user's existing config. No model credentials or paid request needed.
+For behavior changes, [exercise both agents with disposable stories](test/story-workflows.md)
+without connecting a real tracker.
 
 `src/index.js` registers the Markdown under `agents/` and `skills/`.
-Easy Builder is the only agent in this release. The package can accommodate a
-planner later. [`delivery.yaml`](.opencode/delivery.yaml) is this repo's own
-delivery agreement.
+This repo uses [chat-only planning](.opencode/planning.yaml) and a separate
+[delivery agreement](.opencode/delivery.yaml).
 
 ## Maintainers: cut a release
 
