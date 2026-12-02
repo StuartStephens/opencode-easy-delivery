@@ -48,8 +48,10 @@ opencode run --agent easy-builder "Check whether this project is configured. Wha
 | Easy Planner (`easy-planner`) | `.opencode/planning.yaml` | A reviewed story in chat, Azure DevOps (via its MCP), Jira, or a repository document. Separate cases and functional guides are independent project policies. Every story has testing instructions. |
 | Easy Builder (`easy-builder`) | `.opencode/delivery.yaml` | Implemented changes, verification and a draft PR under the project's delivery rules. |
 
-Ask **“Set up planning for this repository”** or **“Set up delivery”** to use
-the same Workflow Setup skill. A maintainer approves each agreement independently.
+On the first message to either agent, even **“Hello”**, the plugin checks for
+that agent's agreement in the active worktree. A missing agreement starts
+Workflow Setup before an update offer; an existing agreement is reused.
+A maintainer approves each agreement independently.
 If planning is unconfigured during a draft-only session, setup is proposed in
 chat. Story authors do not need the application installed. When you want to
 deliver an approved story, give Easy Builder the story link/ID and linked

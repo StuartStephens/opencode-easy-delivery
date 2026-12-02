@@ -1,6 +1,8 @@
-Configure the workflow the user requested: **planning** for Easy Planner
+At startup the active agent selects the workflow: **planning** for Easy Planner
 (`.opencode/planning.yaml`), **delivery** for Easy Builder
-(`.opencode/delivery.yaml`). If ambiguous, ask which they want. Each is
+(`.opencode/delivery.yaml`). Start the conversation when its agreement is
+missing, even if the opening message isn't a story or build request. On an
+explicit setup request, use the requested workflow instead. Each is
 optional and independent. Read, propose and revise only the selected agreement;
 never bootstrap or migrate the other as a side effect. If both are requested,
 preview the two decisions separately. Repo policy is approved by a maintainer.

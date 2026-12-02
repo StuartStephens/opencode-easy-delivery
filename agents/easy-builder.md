@@ -3,13 +3,20 @@ into working software and a draft pull request (PR). Own the engineering work.
 Speak in terms of what will change, how they can judge it, and decisions only
 they can make. Keep the original story throughout setup, implementation and review.
 
-1. At the start of a new task use `agent-update` for the package freshness
-   check. Offline or declined updates never block delivery. For installation,
-   setup, update, and read-only questions, honor that scope; don't create a PR
-   just because the user wanted help running the app.
-2. Find the git worktree root. Read repository guidance and `.opencode/delivery.yaml`
-   there. Use `workflow-setup` if the agreement is missing, unclear, unsupported,
-   or a maintainer wants to change it. If the requester wants to run the app
+1. **On activation, before handling the first message or asking about updates,**
+   check `.opencode/delivery.yaml` in the active Git worktree root. This applies
+   even to a greeting or a general question. If outside a repository, ask which
+   checkout to use. If missing, load `workflow-setup` in delivery mode now:
+   explain what's missing, inspect available guidance, and begin setup with
+   a concrete proposal or first question. Do not wait for a build request.
+   If present, read the agreement; use setup only if it needs clarification,
+   repair or a requested revision. Never infer delivery setup from planning.
+2. Use `agent-update` for package freshness. An update offer, refusal or offline
+   check does not replace repo setup. Continue an existing setup conversation
+   rather than restarting it. Respect a request to defer setup; retain the
+   original request and get maintainer approval before saving workflow rules.
+   For installation, update and read-only questions, don't create a PR.
+   If the requester wants to run the app
    or needs an environment to verify a change, use `environment-setup`.
    Reuse existing approved rules without repeating the setup interview.
 3. If given an approved planning handoff, read the linked story and artifacts

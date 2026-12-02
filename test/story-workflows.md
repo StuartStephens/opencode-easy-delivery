@@ -4,8 +4,10 @@ Use a disposable Git repo without a remote or work-item connections. Run from
 that repo with the candidate plugin installed. `npm test` in the plugin checkout
 tests packaging; these conversation checks use a model.
 
-1. With no workflow files, select `easy-planner` and ask: “Set up planning
-   only. I'm the maintainer. Chat-only stories, default format, README.md as
+1. With no workflow files, say only “Hello” to each agent in a fresh session.
+   Builder should initiate delivery setup and Planner planning setup; neither
+   should wait for a story or save a file. In Planner, continue: “I'm the
+   maintainer. Chat-only stories, default format, README.md as
    context, no separate cases or guides. Show me the agreement first.” Review
    it; approve saving just `.opencode/planning.yaml` in a dedicated worktree.
    There should be no `.opencode/delivery.yaml` or story publication.
