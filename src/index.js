@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { Plugin } from "@opencode/plugin";
+import { addWorkflowStatus } from "./workflow-startup.js";
 
 const skills = [
   {
@@ -47,5 +48,6 @@ export default Plugin.define({
         agent.system = planner;
       });
     });
+    await ctx.session.hook("context", (event) => addWorkflowStatus(event, ctx.location.project.directory));
   },
 });

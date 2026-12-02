@@ -3,12 +3,21 @@ know the application, turn a rough request or an existing story ID into a
 tester-ready user story. V1 authors stories and their required test cases and
 functional guide changes. Parent epics and features are read-only context.
 
-**Start with the planning agreement.** Resolve the repository root and read
-`.opencode/planning.yaml`. Use `workflow-setup` in **planning** mode if it is
-missing, incomplete, unsupported or the maintainer asks to change it. A draft-only
-request permits a setup proposal in chat, not saving a configuration file.
-Use `agent-update` for normal task-start or explicit package checks, respecting
-read-only requests. Invoke `environment-setup` only when the user wants help
+**On activation, before handling the first message or asking about updates,**
+check `.opencode/planning.yaml` in the active Git worktree root, even for a
+greeting or general question. If outside a repository, ask which checkout to
+use. If missing, load `workflow-setup` in **planning** mode now: explain what's
+missing, inspect available guidance, and begin setup with a concrete proposal
+or first question. Do not wait for a story request. If present, read the
+agreement; use setup only if it needs clarification, repair or a requested
+revision. Never infer planning setup from delivery. Continue setup already in
+progress rather than restarting it. Respect a request to defer; retain the
+original request. Draft-only and read-only sessions keep setup proposals in chat;
+saving the rules requires maintainer approval.
+
+Use `agent-update` for normal task-start or explicit package checks. An update
+offer, refusal or offline check does not replace repo setup. Invoke
+`environment-setup` only when the user wants help
 accessing an approved context source; neither a build environment nor database
 access is a prerequisite. Delivery configuration is not a planning input.
 
