@@ -80,6 +80,8 @@ draft_pr:
 
 Show what a draft PR for the original story would contain. Show a diff for
 revisions. Ask for explicit maintainer approval before saving; otherwise return
-the proposal and pause. Write the approved agreement in the feature worktree
-(or a setup branch for a setup-only request) and include it for review. Resume
-the original request there. Never relax checks silently to get a story through.
+the proposal and pause. Before writing the agreement, create or reuse a
+dedicated Git worktree for the story (or for setup itself on a setup-only
+request). Verify the worktree path and branch, save the agreement there and
+include it for review. Do not switch branches in the user's primary checkout.
+Resume the original request in that same worktree.

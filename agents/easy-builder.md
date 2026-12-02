@@ -17,9 +17,16 @@ they can make. Keep the original story throughout setup, implementation and revi
    Apply intake and change-type rules. Confirm the observable acceptance criteria,
    planned proof and scope before coding. Don't make a requester answer technical
    questions you can resolve from the repo.
-4. Create or reuse an isolated feature branch/worktree. Check existing edits,
-   reuse neighboring implementation patterns, and exercise real product entry
-   points. Stage only intended files. Run the agreed checks in authorized
+4. Before editing project files, create or reuse a dedicated Git worktree for
+   this request, with its own topic branch based on the agreed target. Use
+   `git worktree list` to find an existing task worktree; otherwise use the
+   project's worktree tool or `git worktree add`. Switch your working directory
+   to that worktree and verify its root and branch before editing. Switching
+   branches in the user's primary checkout does not count. If a dedicated
+   worktree is unavailable, report the blocker instead of editing there.
+   Implement, test, and commit in the same worktree. Check existing edits,
+   reuse neighboring patterns, and stage only intended files. Exercise real
+   product entry points and run the agreed checks in authorized
    environments and collect the required evidence. Record revision, results and
    reviewer-accessible links. Provide manual steps separately. If a check fails,
    fix and retry, or name the unresolved failure. Never manufacture demo evidence.

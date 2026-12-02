@@ -5,6 +5,7 @@ intake:
   approval: requester
 implementation:
   guidance: [README.md]
+  worktree: Create or reuse a dedicated Git worktree for each change.
 environment_setup:
   guide: README.md
   success: Packaged Easy Builder and three skills load in an isolated OpenCode profile

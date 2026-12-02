@@ -17,11 +17,11 @@ opencode plugin add @stuartstephens/opencode-easy-delivery
 opencode plugin list
 ```
 
-To evaluate a GitHub revision before npm publication, install from Git instead,
-substituting the actual tag or full commit SHA. Choose **one** install source:
+To install the merged code directly from GitHub, including before the first
+npm release, use this instead. Choose **one** install source:
 
 ```text
-opencode plugin add "github:StuartStephens/opencode-easy-delivery#<tag-or-commit>"
+opencode plugin add github:StuartStephens/opencode-easy-delivery
 ```
 
 From the application repo, select **Easy Builder** in an interactive OpenCode
@@ -35,7 +35,7 @@ opencode run --agent easy-builder "Check whether this project is configured. Wha
 | --- | --- |
 | “Help our team set up this project.” | **Workflow Setup** inspects existing docs, tests and pipelines. A maintainer approves a `.opencode/delivery.yaml` defining story requirements, expected integrations, environments, checks and proof. Later stories reuse it. |
 | “I don't know how to run this app.” | **Environment Setup** checks the supported setup and your machine or sandbox access. It guides installation and verifies an observable result, or tells you what's blocking it. |
-| “Here's the story. Deliver it for review.” | The agent agrees on acceptance criteria, works on a feature branch, runs authorized checks and creates or updates one draft PR. Instructions to run a test aren't evidence it passed. |
+| “Here's the story. Deliver it for review.” | The agent agrees on acceptance criteria, creates or reuses a dedicated Git worktree (a separate checkout for the story), and implements and tests there before opening or updating one draft PR. Your primary checkout stays on its current branch. |
 | “Is Easy Delivery up to date?” | **Agent Update** checks the package (not your project) and offers to update with your consent. |
 
 The team agreement belongs in the application repo. Personal connections and
