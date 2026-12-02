@@ -1,5 +1,67 @@
-Help the team agree on how a change gets from a request to a draft PR. The
-agreement is shared project policy; it isn't a checklist for one person's machine.
+Configure the workflow the user requested: **planning** for Easy Planner
+(`.opencode/planning.yaml`), **delivery** for Easy Builder
+(`.opencode/delivery.yaml`). If ambiguous, ask which they want. Each is
+optional and independent. Read, propose and revise only the selected agreement;
+never bootstrap or migrate the other as a side effect. If both are requested,
+preview the two decisions separately. Repo policy is approved by a maintainer.
+
+## Planning setup
+
+Inspect existing story templates, examples, case libraries, process guides and
+repo instructions first. Propose answers from those sources and ask the
+maintainer for missing decisions. Show the following version 1 layout with
+actual project values. `story_definition: default` selects Easy Planner's
+five-part story; a project may specify headings, a template path or mappings.
+The story always contains testing instructions.
+
+```yaml
+version: 1
+destination:
+  type: chat-only  # azure-devops | jira | repository | chat-only
+  project: null
+  location: null
+  fields: {}
+context_sources:
+  - {type: repository, location: README.md}
+story_definition: default
+test_cases:
+  required: false
+  location: null
+  story_link: null
+functional_guides:
+  required: false
+  location: null
+  organization: null
+review:
+  draft_in: chat
+  approver: requester
+  publish: after explicit approval
+```
+
+- For an external destination, record the project, location, story work-item
+  type, field mapping (including testing instructions), and approved connection.
+  Azure DevOps uses the Azure DevOps MCP. Identify missing sign-in separately
+  from missing project permissions. For repository publication specify the
+  directory, format and naming convention. Chat-only needs no writer.
+- Record authorized **read** sources separately: relevant code, linked work
+  items, design docs, existing guides and any optional read-only environment
+  or data connection. Do not store secrets or imply a destination from a source.
+- Decide separate test cases and functional guides independently, once per
+  repo. When cases are required, specify where to maintain them and how to
+  link them to stories. When guides are required, specify location and
+  organization (e.g. one maintained guide per business process). Record the
+  integration or worktree path for each write destination. Preview how an
+  existing case or guide would be updated rather than duplicated.
+- Confirm the review owner and destination of approved artifacts. Show a diff
+  when updating. Approval to save this policy isn't approval to publish a story.
+  In a read-only or draft-only session, leave the proposal in chat. Otherwise,
+  with explicit maintainer approval, save only `.opencode/planning.yaml` in a
+  dedicated setup or existing task worktree. Resume planning there. Do not run
+  delivery setup, provision a build environment, or start implementation.
+
+## Delivery setup
+
+Help the team agree on how a change gets from a request to a draft PR.
 
 Find the worktree root. Read existing `.opencode/delivery.yaml`, repository
 guidance, contribution and onboarding docs, PR templates, CI definitions,

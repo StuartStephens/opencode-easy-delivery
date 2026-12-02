@@ -6,7 +6,7 @@ const skills = [
   {
     id: "workflow-setup",
     name: "Workflow Setup",
-    description: "Define a repository's story, integrations, environments, testing and draft PR requirements.",
+    description: "Configure a repository's planning rules for stories or its delivery rules for draft PRs independently.",
   },
   {
     id: "environment-setup",
@@ -23,7 +23,8 @@ const skills = [
 export default Plugin.define({
   id: "opencode-easy-delivery",
   async setup(ctx) {
-    const system = await readFile(new URL("../agents/easy-builder.md", import.meta.url), "utf8");
+    const builder = await readFile(new URL("../agents/easy-builder.md", import.meta.url), "utf8");
+    const planner = await readFile(new URL("../agents/easy-planner.md", import.meta.url), "utf8");
     const definitions = await Promise.all(skills.map(async (skill) => {
       const path = fileURLToPath(new URL(`../skills/${skill.id}/SKILL.md`, import.meta.url));
       return { ...skill, path, content: await readFile(path, "utf8") };
@@ -37,7 +38,13 @@ export default Plugin.define({
         agent.name = "Easy Builder";
         agent.mode = "primary";
         agent.description = "Take a story to a draft pull request with project-specific proof.";
-        agent.system = system;
+        agent.system = builder;
+      });
+      editor.update("easy-planner", (agent) => {
+        agent.name = "Easy Planner";
+        agent.mode = "primary";
+        agent.description = "Draft and review a user story, then publish only its approved planning artifacts.";
+        agent.system = planner;
       });
     });
   },
