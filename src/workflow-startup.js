@@ -1,16 +1,12 @@
 import { stat } from "node:fs/promises";
 import path from "node:path";
 
-const workflows = new Map([
-  ["easy-builder", "delivery"],
-  ["easy-planner", "planning"],
-]);
-
 // Check on incoming messages, not on every tool continuation. Use the active
 // worktree, not the plugin's cwd or the canonical checkout.
 export async function addWorkflowStatus(event, worktree) {
-  const mode = workflows.get(event.agent);
-  if (!mode || event.messages.at(-1)?.role !== "user") return;
+  const mode = event.agent;
+  if (mode !== "discovery" && mode !== "delivery") return;
+  if (event.messages.at(-1)?.role !== "user") return;
 
   const agreement = path.join(worktree, ".opencode", `${mode}.yaml`);
   let status;

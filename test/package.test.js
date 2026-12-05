@@ -44,14 +44,13 @@ test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode prof
   await git("init", "-q", "-b", "main");
   await git("config", "user.name", "Package test");
   await git("config", "user.email", "test@example.invalid");
-  // Two package revisions let the real plugin manager exercise a consent-based
-  // update before we have any released versions on the public registry.
-  const agentFile = path.join(upstream, "agents", "easy-builder.md");
-  const candidate = await readFile(agentFile, "utf8");
-  const plannerFile = path.join(upstream, "agents", "easy-planner.md");
-  const planner = await readFile(plannerFile, "utf8");
-  await writeFile(agentFile, "Previous revision of Easy Builder.");
-  await writeFile(plannerFile, "Previous revision of Easy Planner.");
+  // Both Git revisions intentionally use the same package.json version.
+  const deliveryFile = path.join(upstream, "agents", "delivery.md");
+  const discoveryFile = path.join(upstream, "agents", "discovery.md");
+  const deliveryPrompt = await readFile(deliveryFile, "utf8");
+  const discoveryPrompt = await readFile(discoveryFile, "utf8");
+  await writeFile(deliveryFile, "Previous Delivery prompt.");
+  await writeFile(discoveryFile, "Previous Discovery prompt.");
   await git("add", ".");
   await git("commit", "-qm", "Previous revision");
   const target = `git+${pathToFileURL(upstream).href}`;
@@ -75,19 +74,29 @@ test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode prof
     return (await response.json()).data;
   };
   // Registrations and package updates load asynchronously after the API starts.
-  async function expectAgents(builderSystem, plannerSystem) {
+  const specialists = ["discovery-outcome-analyst", "discovery-test-designer", "discovery-spec-reviewer",
+    "delivery-architecture-reviewer", "delivery-tdd-implementer", "delivery-validator"];
+  async function expectAgents(deliverySystem, discoverySystem) {
     const deadline = Date.now() + 30_000;
     let visible;
     do {
       const agents = await inventory("agent");
-      const builder = agents.find(({ id }) => id === "easy-builder");
-      const planner = agents.find(({ id }) => id === "easy-planner");
+      const delivery = agents.find(({ id }) => id === "delivery");
+      const discovery = agents.find(({ id }) => id === "discovery");
       visible = agents.map(agent => agent.id);
-      const ready = builderSystem === undefined
-        ? !builder && !planner
-        : builder?.system === builderSystem && planner?.system === plannerSystem;
+      const ready = deliverySystem === undefined
+        ? !delivery && !discovery && specialists.every(id => !visible.includes(id))
+        : delivery?.system === deliverySystem && discovery?.system === discoverySystem;
       if (ready && visible.includes("existing-agent")) {
-        for (const agent of [builder, planner].filter(Boolean)) {
+        assert.ok(!visible.includes("easy-planner") && !visible.includes("easy-builder"));
+        if (delivery) {
+          for (const id of specialists) {
+            const specialist = agents.find(agent => agent.id === id);
+            assert.equal(specialist?.mode, "subagent", id);
+            assert.equal(specialist.system, await readFile(path.join(upstream, "agents", `${id}.md`), "utf8"));
+          }
+        }
+        for (const agent of [delivery, discovery].filter(Boolean)) {
           assert.equal(agent.mode, "primary");
           assert.equal(agent.model, undefined);
         }
@@ -95,14 +104,14 @@ test("packaged plugin installs, upgrades and uninstalls in a clean OpenCode prof
       }
       await delay(100);
     } while (Date.now() < deadline);
-    assert.fail(`Agent registry did not settle after ${builderSystem ? "install/update" : "removal"}: ${visible}`);
+    assert.fail(`Agent registry did not settle after ${deliverySystem ? "install/update" : "removal"}: ${visible}`);
   }
-  await expectAgents("Previous revision of Easy Builder.", "Previous revision of Easy Planner.");
-  await writeFile(agentFile, candidate);
-  await writeFile(plannerFile, planner);
-  await git("commit", "-qam", "Release candidate");
+  await expectAgents("Previous Delivery prompt.", "Previous Discovery prompt.");
+  await writeFile(deliveryFile, deliveryPrompt);
+  await writeFile(discoveryFile, discoveryPrompt);
+  await git("commit", "-qam", "Update tracks");
   await run("opencode", ["plugin", "update", target, "--server", url]);
-  await expectAgents(candidate, planner);
+  await expectAgents(deliveryPrompt, discoveryPrompt);
 
   const installedSkills = await inventory("skill");
   const ids = ["workflow-setup", "environment-setup", "agent-update"];

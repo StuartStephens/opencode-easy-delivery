@@ -9,6 +9,9 @@ context_sources:
   - {type: repository, location: agents/}
   - {type: repository, location: skills/}
 story_definition: default
+readiness:
+  required: [business outcome, criterion IDs, test inputs and expected results, repeatable procedure]
+  approval_evidence: requester approval of the supplied revision or exact story text
 test_cases:
   required: false
   location: null

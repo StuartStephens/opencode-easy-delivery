@@ -1,18 +1,20 @@
-At startup the active agent selects the workflow: **planning** for Easy Planner
-(`.opencode/planning.yaml`), **delivery** for Easy Builder
+At startup the active agent selects the workflow: **discovery** for Discovery
+(`.opencode/discovery.yaml`), **delivery** for Delivery
 (`.opencode/delivery.yaml`). Start the conversation when its agreement is
 missing, even if the opening message isn't a story or build request. On an
-explicit setup request, use the requested workflow instead. Each is
-optional and independent. Read, propose and revise only the selected agreement;
-never bootstrap or migrate the other as a side effect. If both are requested,
+explicit setup request, use the requested workflow instead. Discovery can run
+on its own. Delivery also needs Discovery's readiness rules before implementing
+a story. Train only the selected track at a time. If both are requested,
 preview the two decisions separately. Repo policy is approved by a maintainer.
+When the selected agreement is absent, start fresh. Don't look for older
+workflow filenames, read them as policy, or offer a migration.
 
-## Planning setup
+## Discovery setup
 
 Inspect existing story templates, examples, case libraries, process guides and
 repo instructions first. Propose answers from those sources and ask the
 maintainer for missing decisions. Show the following version 1 layout with
-actual project values. `story_definition: default` selects Easy Planner's
+actual project values. `story_definition: default` selects Discovery's
 five-part story; a project may specify headings, a template path or mappings.
 The story always contains testing instructions.
 
@@ -26,6 +28,9 @@ destination:
 context_sources:
   - {type: repository, location: README.md}
 story_definition: default
+readiness:
+  required: [business outcome, testable criteria, setup and actions, expected results, reset]
+  approval_evidence: requester approval for the current work item revision or exact chat draft
 test_cases:
   required: false
   location: null
@@ -49,7 +54,7 @@ review:
   linked items, design docs, existing tests, screenshots and process guides.
   If sandbox UI or database reads are approved, record the environment, role,
   connection reference and permitted read scope. Record any documented way a
-  tester can obtain/reset data separately from Planner's permission to inspect
+  tester can obtain/reset data separately from Discovery's permission to inspect
   it. No connection or build environment is required to draft. Reference
   access does not imply publishing or data-write access; never store secrets.
 - Decide separate test cases and functional guides independently, once per
@@ -58,11 +63,14 @@ review:
   organization (e.g. one maintained guide per business process). Record the
   integration or worktree path for each write destination. Preview how an
   existing case or guide would be updated rather than duplicated.
-- Confirm the review owner and destination of approved artifacts. Show a diff
+- Confirm review ownership, which risks or unresolved observations block
+  readiness, and how Delivery can recognize approval of an external story.
+  A story meeting the same rules needs neither reauthoring nor a second sign-off.
+  Confirm the destination of approved artifacts. Show a diff
   when updating. Approval to save this policy isn't approval to publish a story.
   In a read-only or draft-only session, leave the proposal in chat. Otherwise,
-  with explicit maintainer approval, save only `.opencode/planning.yaml` in a
-  dedicated setup or existing task worktree. Resume planning there. Do not run
+  with explicit maintainer approval, save only `.opencode/discovery.yaml` in a
+  dedicated setup or existing task worktree. Resume discovery there. Do not run
   delivery setup, provision a build environment, or start implementation.
 
 ## Delivery setup
@@ -75,7 +83,9 @@ promotion rules, tests and demo tooling. Explain discovered facts separately
 from proposed rules. Ask whether the requester is the maintainer or needs a
 proposal for one. Resolve gaps in small batches using concrete examples:
 
-- Where does the story live? Which details and approvals make it ready?
+- Where do incoming stories live? Use Discovery's definition of ready rather
+  than defining a competing one. Which base, worktree layout and branch naming
+  conventions apply? Who reviews architecture decisions and draft PRs?
 - Which implementation patterns or guidance should contributors follow?
 - What integrations are needed to read stories, run checks and publish PRs?
   Record each capability, required/optional status, approved MCP server or
@@ -93,9 +103,10 @@ proposal for one. Resolve gaps in small batches using concrete examples:
   check before and after a change? How can a tester restore equivalent data?
   Which checks are human-run? If coverage is required, specify the metric,
   scope, threshold and measurement command.
-- What proof is useful for each change type? Specify inputs, expected observable
-  results, capture method and reviewer-accessible storage. Offer video, preview,
-  transcript or test instructions according to the audience.
+- What proof is useful for each change type? For visual workflows propose a
+  recording of the actual outcome. Agree on which criterion it must show,
+  capture permissions, reviewer-accessible storage and acceptable alternatives
+  such as a preview, transcript or manual QA procedure.
 - Where does the draft go? Which story links, template sections, evidence and
   reviewers are required? Where is the supported environment setup guide?
 
@@ -113,6 +124,7 @@ intake:
   approval: requester
 implementation:
   guidance: [CONTRIBUTING.md]
+  branch: Start a dedicated feature or fix worktree from main.
 environment_setup:
   guide: README.md
   success: CLI prints its version
