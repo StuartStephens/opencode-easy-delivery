@@ -1,6 +1,6 @@
 {
   "name": "@stuartstephens/opencode-easy-delivery",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Deliver a user story as a draft PR with the evidence your project requires.",
   "license": "MIT",
   "repository": {
