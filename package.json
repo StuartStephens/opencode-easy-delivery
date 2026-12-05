@@ -1,7 +1,8 @@
 {
   "name": "@stuartstephens/opencode-easy-delivery",
   "version": "0.2.0",
-  "description": "Deliver a user story as a draft PR with the evidence your project requires.",
+  "private": true,
+  "description": "Discover testable business outcomes and deliver approved stories as verified draft PRs.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -21,8 +22,5 @@
   },
   "dependencies": {
     "@opencode/plugin": "2.4.2"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

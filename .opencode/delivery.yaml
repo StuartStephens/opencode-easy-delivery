@@ -6,9 +6,10 @@ intake:
 implementation:
   guidance: [README.md]
   worktree: Create or reuse a dedicated Git worktree for each change.
+  branch: Start feature/ or fix/ branches from main.
 environment_setup:
   guide: README.md
-  success: Packaged Easy Builder and three skills load in an isolated OpenCode profile
+  success: Both primary tracks, their specialists and shared skills load in an isolated profile
 integrations:
   - capability: publish draft pull requests
     required: true
@@ -17,20 +18,12 @@ integrations:
 environments:
   - {name: local, allowed_actions: [develop, pack, test]}
   - {name: GitHub, allowed_actions: [push feature branch, open draft PR, inspect CI]}
-  - {name: npm, allowed_actions: []}
 pipeline:
   - from: local
     to: GitHub
     trigger: feature branch and draft PR
     steps: [pack and run isolated-profile verification]
     checks: [Verify package passes]
-    approver: maintainer
-    owner: maintainer
-  - from: GitHub
-    to: npm
-    trigger: maintainer merges Release Please PR
-    steps: [verify package, create tag and GitHub Release, publish tagged package via OIDC]
-    checks: [version matches tag, trusted publisher configured]
     approver: maintainer
     owner: maintainer
 verification:
