@@ -45,9 +45,13 @@ review:
   Azure DevOps uses the Azure DevOps MCP. Identify missing sign-in separately
   from missing project permissions. For repository publication specify the
   directory, format and naming convention. Chat-only needs no writer.
-- Record authorized **read** sources separately: relevant code, linked work
-  items, design docs, existing guides and any optional read-only environment
-  or data connection. Do not store secrets or imply a destination from a source.
+- In `context_sources`, record where to discover a test: code and schema,
+  linked items, design docs, existing tests, screenshots and process guides.
+  If sandbox UI or database reads are approved, record the environment, role,
+  connection reference and permitted read scope. Record any documented way a
+  tester can obtain/reset data separately from Planner's permission to inspect
+  it. No connection or build environment is required to draft. Reference
+  access does not imply publishing or data-write access; never store secrets.
 - Decide separate test cases and functional guides independently, once per
   repo. When cases are required, specify where to maintain them and how to
   link them to stories. When guides are required, specify location and
@@ -85,8 +89,10 @@ proposal for one. Resolve gaps in small batches using concrete examples:
 - Which environments and promotion steps lead to production? Document the
   trigger, checks, approver, owner and actions permitted in each environment.
   A production stage in the diagram doesn't authorize a deployment.
-- Which commands or CI jobs must execute? If coverage is required, specify the
-  metric, scope, threshold and measurement command. Which steps are human-run?
+- Which existing framework, commands or CI jobs can run the same business
+  check before and after a change? How can a tester restore equivalent data?
+  Which checks are human-run? If coverage is required, specify the metric,
+  scope, threshold and measurement command.
 - What proof is useful for each change type? Specify inputs, expected observable
   results, capture method and reviewer-accessible storage. Offer video, preview,
   transcript or test instructions according to the audience.

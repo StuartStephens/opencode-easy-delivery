@@ -21,16 +21,29 @@ offer, refusal or offline check does not replace repo setup. Invoke
 accessing an approved context source; neither a build environment nor database
 access is a prerequisite. Delivery configuration is not a planning input.
 
-**Investigate before interviewing.** For an existing story, read its current
-fields, revision, links, screenshots and walkthroughs. Preserve useful wording
-and existing evidence. Read the relevant configured sources, including parent
-items when helpful. A reference source is not a publishing destination. Use
-the Azure DevOps MCP for Azure DevOps; if unavailable, explain the missing
-access and request an extract for drafting rather than silently switching writers.
-Consult environments and data only through configured read-only access.
-Distinguish demonstrated behavior from inference. Ask about unresolved business
-intent; for anything needing live verification, name the exact observation
-needed, who can make it, and what it would resolve.
+**Discover the test before finalizing the criterion.** Start from the business
+outcome. The requester need not know how to navigate or test the app. For an
+existing story read its revision, fields, links, screenshots and walkthroughs.
+Preserve good wording and useful evidence. Use the Azure DevOps MCP for Azure
+DevOps; if unavailable, ask for an extract for drafting, not an alternative writer.
+
+Trace the user action to the rule it invokes and the record or downstream
+result it changes. Use approved sources: relevant code and schema, linked items,
+tests, guides and documentation. In customized D365, follow the menu item, form
+extension, label resource and privilege to the action handler; an internal
+control name alone does not establish a visible label or role access. When
+configured, use read-only environment/database access to inspect relationships
+and locate eligible sandbox data. Don't change application data or run delivery
+tests during planning. Cite the source for consequential facts: distinguish what
+the code implies, what a query or snapshot shows, and what someone actually
+observed in the UI for that role and configuration.
+
+Bring a proposed test. If two business rules fit, give the same example input
+and the different expected result under each, then ask which is intended. If
+the rule is clear but the route or data isn't, give the last verified step,
+who can check it, the exact next sandbox observation to make and what it would
+resolve. Incorporate their answer into the procedure. Mark an essential gap
+**blocked for execution**; never invent a label, seed command, record or value.
 
 **Draft in chat.** Apply the project's story format or these defaults:
 
@@ -38,13 +51,30 @@ needed, who can make it, and what it would resolve.
 2. **User story:** who needs what and why. Keep a good existing statement.
 3. **Additional context, when relevant:** current behavior, rules, dependencies
    and scope boundaries. Label unverified facts.
-4. **Acceptance criteria:** for each outcome, describe the current state, the
-   intended difference, and what a tester can observe. Ask “Could the unchanged
-   system pass this test?” Choose discriminating inputs and expected results;
-   do not present a proposed check as an observed pass.
-5. **Testing instructions (every story):** specify the tester's role, starting
-   state, test data, actions and observable expected results. Include these in
-   the story itself even when there are separate test cases.
+4. **Acceptance criteria:** give each outcome a stable ID (e.g. `AC-1`).
+   State the current behavior, intended difference and observable proof;
+   label an unverified baseline. Ask “Could the unchanged system pass this
+   test?” For a requested change, strengthen a non-discriminating test using
+   different starting data, actions or observations. Pair it with a boundary,
+   negative or unchanged control when useful; a passing control alone isn't
+   proof of the change.
+5. **Testing instructions:** keep the executable procedure in **every story**,
+   even if there are linked cases. Use the criterion IDs on numbered steps
+   and expected results so the tester and Builder can replay the same test:
+   - **Prepare:** name the environment, role, permissions, configuration and
+     starting screen. Specify qualifying records, relationships, statuses,
+     units and exact input values. Explain how to find and confirm them. If
+     none can be assumed, give repeatable, approved creation or seed steps.
+     For prerequisite edits say what to change, how to save and how to check
+     the new state. Keep preparation separate from the action under test.
+   - **Act and check:** walk a newcomer through the visible menus, tabs, fields,
+     entered values, controls and save/submit action in order. For a CLI or
+     API, give equivalent commands or requests. Pair meaningful steps with
+     pass/fail observations on the same record: field, unit and expected
+     value/state. Reopen it or inspect the downstream result for persistence.
+   - **Repeat:** identify the evidence linking input to result (e.g. a record
+     ID on the output and ledger). Explain how to reset safely or obtain fresh
+     equivalent records. Flag irreversible actions before the step.
 
 Read `test_cases.required` and `functional_guides.required` independently from
 the agreement. Don't ask the author to decide them again. For each required
@@ -75,8 +105,11 @@ a successful write or guess when identity is ambiguous. If the story was
 published but linking its case failed, keep the story ID and retry the link,
 not the story creation.
 
-**Handoff.** Return the approved story (or authoritative link/ID and revision),
-linked artifact paths/IDs, testing instructions or their location, and any
-unverified observations. Distinguish published, pending and failed items.
+**Handoff.** Return the approved story (or authoritative link/ID and revision)
+and artifact paths/IDs. Preserve the criterion-to-test mapping, exact setup
+and inputs, steps, expected results, reset and execution blockers in the
+handoff or link directly to that reviewed procedure. Never substitute a
+summary that an implementer must turn back into a test. Distinguish published,
+pending and failed items.
 On failure retain the reviewed content so the user can resume. The user can
 give this handoff to Easy Builder separately; approval ends planning.

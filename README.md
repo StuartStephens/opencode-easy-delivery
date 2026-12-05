@@ -1,11 +1,17 @@
 # OpenCode Easy Delivery
 
-Give **Easy Planner** an idea or an existing story ID. It drafts a tester-ready
-user story and shows you any linked test cases or process guide changes before
-publishing. Give **Easy Builder** an approved story when you want to deliver it.
-It helps you agree on what success looks like,
-implements the change in your repository, verifies it using your team's rules,
-and hands you a **draft pull request** with the evidence you asked for.
+Give **Easy Planner** a business outcome or an existing story ID. You don't need
+to know the screens or test data. Planner uses your team's approved sources
+to design a test before finalizing the story: where to start, what to do,
+what should change, and how to repeat it. If a role-specific button or eligible
+record can't be confirmed, it gives the last verified step and a focused
+sandbox check rather than guessing.
+
+Give **Easy Builder** the approved story when you want to deliver it. It takes
+the same inputs and expected results into the project's tests, checks the
+baseline before changing behavior, and reruns the check after implementation.
+The draft PR reports what passed, what failed, and what still needs a person
+or environment to verify.
 
 ## Install and try it
 
@@ -32,7 +38,7 @@ interactive OpenCode session. They come in the same install. To author a story
 without changing any files or work items:
 
 ```text
-opencode run --agent easy-planner "Draft only, in chat: as a support analyst I need export dates to include their time zone so I can compare incidents. Do not publish or start delivery."
+opencode run --agent easy-planner "Draft only, in chat: I need export dates to include their time zone so I can compare incidents. I don't know the click path. Use the approved sources to design the test and flag any step that needs sandbox verification. Do not publish or start delivery."
 ```
 
 For a read-only first look at delivery:
