@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/StuartStephens/opencode-easy-delivery/compare/v0.1.1...v0.2.0) (2026-12-05)
+
+
+### Features
+
+* carry test-first stories from discovery through delivery ([#6](https://github.com/StuartStephens/opencode-easy-delivery/issues/6)) ([e7fdc9f](https://github.com/StuartStephens/opencode-easy-delivery/commit/e7fdc9f97d76538c8b539f913f551a5188692636))
+
 ## [0.1.1](https://github.com/StuartStephens/opencode-easy-delivery/compare/v0.1.0...v0.1.1) (2026-12-02)
 
 
