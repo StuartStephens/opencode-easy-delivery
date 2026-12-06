@@ -38,7 +38,9 @@ opencode run --agent discovery "Draft only in chat. I need time zones on exports
 opencode run --agent delivery "Check whether story STORY-17 and its linked tests are ready for delivery. Intake only; do not edit or publish."
 ```
 
-Discovery designs executable tests with stable criterion IDs and records
+Discovery walks through a concrete experiment with you: where you start, what
+you do, what you observe, and which result you would reject. Those judgments
+become the acceptance criteria. Discovery records the test steps, stable IDs,
 assumptions, constraints, risks and the approval of a specific revision.
 The package can be a linked work item, repo document or reviewed chat text;
 you don't have to maintain a second copy. Separate test-case artifacts and
@@ -46,14 +48,21 @@ process guides are independently configurable. Approving discovery never
 starts delivery.
 
 For implementation, Delivery reads **both** agreements. A complete,
-approved external story can go straight to architecture review without a
+approved external story can go straight to test evaluation without a
 Discovery session or another sign-off. If a required test, link or approval
 is missing, Delivery identifies the gap and pauses. If the repo hasn't defined
 readiness, it starts Discovery setup before implementing.
 
-Delivery works in a dedicated Git worktree, checks the agreed test against
-the baseline, implements, and repeats the test. The validation package maps
-each criterion to observed evidence, replay steps and remaining human checks.
+Delivery's first review shows what the existing tests assert, which checks it
+would reuse, update or add for each criterion, and what still needs a human.
+Say **“Let's discuss the tests”** to review those choices before edits. Say
+**“Just execute the approved story”** to see the same mapping as a progress
+update and proceed when the expected outcomes are clear.
+
+Delivery works in a dedicated Git worktree, runs the selected checks against
+the baseline, implements, and reruns them. The validation package in the draft
+PR maps each criterion to actual test files and names, baseline and candidate
+results, replay steps, evidence, and remaining human checks.
 For visual workflows this may be a recording with timestamps showing the
 outcome. Deployment guidance does not authorize merging or production deploys.
 

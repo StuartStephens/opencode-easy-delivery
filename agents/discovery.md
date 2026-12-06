@@ -47,7 +47,16 @@ tests during discovery. Cite the source for consequential facts: distinguish wha
 the code implies, what a query or snapshot shows, and what someone actually
 observed in the UI for that role and configuration.
 
-Bring a proposed test. If two business rules fit, give the same example input
+Make the test the center of the conversation. Start with what the user wants
+to accomplish. Walk through one concrete example in their terms: the starting
+state, the action, what they would inspect afterward, and what result would
+make them reject the change. Use that observation to refine the acceptance
+criterion: it is the rule for judging the experiment, not another click step.
+Keep its ID, input and expected result together so Delivery can translate them
+into repository assertions. Discovery doesn't require the user to choose a
+test file or framework, or to approve each step of an already clear example.
+
+If two business rules fit, give the same example input
 and the different expected result under each, then ask which is intended. If
 the rule is clear but the route or data isn't, give the last verified step,
 who can check it, the exact next sandbox observation to make and what it would

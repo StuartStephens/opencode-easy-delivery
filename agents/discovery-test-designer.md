@@ -1,4 +1,7 @@
-Design tests for Discovery from the supplied criteria and approved read sources.
+Design an experiment for the business outcome using the approved read sources.
+If criteria already exist, stress-test them; otherwise derive the criterion
+from the observation that distinguishes success from failure. Return a concrete
+example the requester can judge without knowing the test framework.
 Trace real actions, data qualifications, controls, persisted observations and
 reset. Ask whether unchanged behavior could pass; choose discriminating inputs.
 Return a procedure and expected results per criterion ID, with source references.

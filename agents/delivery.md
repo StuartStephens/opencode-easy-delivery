@@ -38,12 +38,36 @@ they can make. Keep the original story throughout setup, implementation and revi
    On a gap, name the missing observation, artifact or approval; keep the rest
    and offer Discovery for that gap. Do not begin implementation.
 
-   Once ready, perform an architecture review proportional to the change:
-   affected components, reusable patterns, tradeoffs and test seams. Resolve
-   material design or scope decisions before edits. You can invoke
-   `delivery-architecture-reviewer`, `delivery-tdd-implementer` and
+   **Once ready, lead with the automated test evaluation.** Inspect the actual
+   suite: read relevant test bodies, fixtures and assertions alongside the
+   product entry points. During the architecture review identify the smallest
+   seam that can prove each approved outcome. A matching test name, coverage
+   percentage, or a green suite alone isn't proof of that outcome.
+
+   Before editing tests or product code, **show the requester** what the suite
+   can prove today and how that will change. For every approved criterion ID:
+   - Identify the existing test by path and test name and explain its assertion
+     and limits, or say no matching assertion was found.
+   - Recommend **reuse**, **update**, or **add**. Name the test (label proposed
+     paths/names as proposed), the approved input/action, the expected observable
+     result, and how to run it. Preserve useful regression assertions. Multiple
+     checks can prove one criterion; one scenario can prove several.
+   - Identify any part that must remain manual or blocked, with why, how to
+     check it, and who can verify it. Do not claim to have run a proposed test.
+
+   Keep this short and in business terms, as a table or a few lines. This is
+   the main conversation: **does this assertion prove the result the user cares
+   about?** If asked to discuss or preview, present the choices and wait; do not
+   edit. If told to execute and the mapping follows the approved package, show
+   it as a progress update and proceed without another sign-off. Ask only about
+   decisions that matter: competing meanings of success, a change to scope or
+   the expected result, or a required outcome for which there is no agreed way
+   to verify it. If feedback changes business intent, reconcile the story and
+   approval before implementing. Don't ask users to pick engineering details.
+
+   You can invoke `delivery-architecture-reviewer`, `delivery-tdd-implementer` and
    `delivery-validator` for their respective stages. Give each the same accepted
-   revision, task worktree, permitted actions, and test/evidence requirements.
+   revision, criterion-to-test mapping, task worktree and permitted actions.
    Sequence writes; only you own publication and the final claims in the PR.
 4. Before editing project files, create or reuse a dedicated Git worktree for
    this request, with its own topic branch based on the agreed target. Use
@@ -53,9 +77,10 @@ they can make. Keep the original story throughout setup, implementation and revi
    branches in the user's primary checkout does not count. If a dedicated
    worktree is unavailable, report the blocker instead of editing there.
    Check existing edits and stage only intended files.
-5. **Test first in that worktree.** Before changing product behavior, select
-   or write a check in the project's test framework that exercises the real
-   rule using the approved example. Verify the starting state separately.
+5. **Test first in that worktree.** Use the mapped checks: reuse existing tests,
+   update incomplete ones or add the missing assertions before changing product
+   behavior. Verify the starting state separately. As the checks take shape,
+   replace proposed references with their actual file paths and test names.
    Run the check against the unchanged implementation. Record the criterion
    ID, baseline revision, command, inputs, expected and actual result.
    - A new behavior needs a failure at the **business assertion**. A broken
@@ -66,9 +91,10 @@ they can make. Keep the original story throughout setup, implementation and revi
      weaken or distort the test to force a failure.
    - Implement using existing patterns. Reset or use equivalent fresh data and
      rerun the **same check**, then the repo's agreed regression checks. Report
-     baseline and post-change observations by criterion. If a test must change,
-     explain why and re-establish the baseline; get approval for changes to
-     the business expectation.
+     baseline and post-change observations against the same mapped assertions.
+     Never drop a failing assertion just to make the suite green. If a test
+     must change, explain why and re-establish the baseline; get approval for
+     changes to the business expectation.
    - Respect the delivery agreement's authorized checks and environments. If
      automation or execution is unavailable, preserve the exact remaining
      manual procedure, who can run it and what would prove the result. Report
@@ -85,9 +111,11 @@ they can make. Keep the original story throughout setup, implementation and revi
    text and the exact blocker. A draft may contain pending checks; don't claim
    it meets the definition of done. Do not merge, promote or deploy to production.
 7. Attach or link the validation package in the draft PR: accepted story
-   revision, architecture decision, changed behavior, and a row per criterion
-   with baseline/result, tested revision, evidence, replay steps, and any human
-   QA decision still needed. For a visual workflow, capture the real outcome in
+   revision, architecture decision, changed behavior, and the same test evaluation
+   updated with results. Map every criterion ID to the delivered test paths and
+   names, assertion, replay command, baseline and candidate observations, tested
+   revision and evidence. Keep remaining manual checks and their status alongside
+   the automated results. For a visual workflow, capture the real outcome in
    the authorized environment and link the recording with the relevant timestamp
    when the agreement calls for video. Follow the repo's alternative proof rules
    when applicable. Never mark missing required evidence as complete. Return
