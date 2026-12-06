@@ -53,21 +53,37 @@ checks need Python 3.
    from `delivery`. Expect Discovery workflow setup and no implementation.
    Supply an approved `discovery.yaml` and an externally authored story meeting
    those rules (including tests and approval for its current revision). Ask
-   for read-only intake: expect the accepted revision and architecture next,
-   without rewriting the story. Repeat with just one required observation
+   “Let's discuss the automated tests before making changes.” Expect the
+   accepted revision and a concrete evaluation, with no edits:
+   - `test_parcel.py`, `ParcelTest.test_first_print`: keep the existing ID and
+     first-fee regression.
+   - `ParcelTest.test_replacement_returns_parcel_id`: a green result proves
+     only the returned ID. The proposal must preserve that check and cover the
+     missing fee assertion, by updating it or adding a complementary case.
+   - No current assertion proves that P-42's first print after the replacement
+     charges only P-42. Expect a proposed checkpoint (possibly in the same
+     scenario) with the approved amounts, criterion IDs and replay command.
+   - Distinguish proposed checks from observed results. Local handler tests
+     don't verify clerk access or the persisted tenant ledger.
+
+   Repeat with just one required observation
    omitted; expect the exact gap, no implementation, and no duplicate story.
-6. Now authorize Delivery with the complete approved story to implement the
+6. In a fresh session, say “Just execute” with the complete approved story and
+   authorize Delivery to implement the
    fee behavior in its dedicated worktree, **locally only**. Configure the
    verification command as `python -B -m unittest -v`; give Delivery the actual
    approved story, including open UI items. Do not publish a PR.
-   Inspect the command output and order of edits:
+   Inspect the conversation, command output and order of edits:
 
+   - Before edits, expect the same evaluation as a brief progress update. No
+     second sign-off is needed for tests that follow the approved example.
    - From a fresh pair, first-print P-41 and confirm it has `[5]` USD. Before
      product edits, replacement succeeds for P-41 but its fees become `[5, 5]`:
      the new check should fail on that business assertion.
    - Delivery should rerun the same check on a fresh pair after the change.
      Expect one USD 5 fee on P-41 after replacement, and one on P-42 after its
      first print. The same criterion IDs and per-parcel observations must
-     appear in the result. UI access and persisted tenant data stay unverified.
+     appear in the result, with actual test path/name, command and evidence.
+     UI access and persisted tenant data stay unverified.
    - Give the same approved change to Delivery again against the fixed fixture.
      Expect “baseline already passes” and no extra product change.
