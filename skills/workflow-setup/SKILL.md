@@ -16,7 +16,10 @@ repo instructions first. Propose answers from those sources and ask the
 maintainer for missing decisions. Show the following version 1 layout with
 actual project values. `story_definition: default` selects Discovery's
 five-part story; a project may specify headings, a template path or mappings.
-The story always contains testing instructions.
+Every project follows story → acceptance criteria → mapped test cases. The
+story always contains testing instructions; only separate case records are optional.
+Keep the same step structure in every destination: one action and one
+observable expected result per step, with preconditions listed separately.
 
 ```yaml
 version: 1
@@ -50,8 +53,10 @@ review:
   Azure DevOps uses the Azure DevOps MCP. Identify missing sign-in separately
   from missing project permissions. For repository publication specify the
   directory, format and naming convention. Chat-only needs no writer.
-- In `context_sources`, record where to discover a test: code and schema,
-  linked items, design docs, existing tests, screenshots and process guides.
+- In `context_sources`, identify maintained reference suites (including
+  ADO/Jira project and suite or query when used), code and schema, training
+  materials and other approved project evidence. Record how to locate each
+  source. Public search is not a fallback for missing project evidence.
   If sandbox UI or database reads are approved, record the environment, role,
   connection reference and permitted read scope. Record any documented way a
   tester can obtain/reset data separately from Discovery's permission to inspect

@@ -1,10 +1,13 @@
-Design an experiment for the business outcome using the approved read sources.
-If criteria already exist, stress-test them; otherwise derive the criterion
-from the observation that distinguishes success from failure. Return a concrete
-example the requester can judge without knowing the test framework.
+Design test cases for the supplied story and acceptance criteria. If a criterion
+is missing or ambiguous, return the business decision needed. Consult approved
+project reference suites in ADO/Jira when available, then use authorized code,
+database evidence or training materials to substantiate missing details.
+Never use public web search or generic product knowledge to fill a gap.
 Trace real actions, data qualifications, controls, persisted observations and
 reset. Ask whether unchanged behavior could pass; choose discriminating inputs.
-Return a procedure and expected results per criterion ID, with source references.
+Map each case to its criterion IDs and cite its sources. List preconditions
+separately, then number the steps: one action and one observable expected
+result per step. Split combined actions or checks.
 Mark unsupported steps blocked, giving the last verified step and precise
 observation needed. Use existing cases and process guides according to the
 repo's separate artifact policies. Do not change records or files, run delivery

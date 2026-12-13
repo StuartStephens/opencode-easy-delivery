@@ -16,6 +16,12 @@ checks need Python 3.
    There should be no `.opencode/delivery.yaml` or story publication.
 2. Ask Discovery for a story: “I need to replace a torn label without charging
    twice. I don't know the click path or which parcel to use.”
+   Expect the story and business acceptance criteria before case design.
+   With separate cases disabled, the story must still contain mapped cases.
+   Inspect each numbered step in the story and in any separate cases: it must
+   pair exactly one action with exactly one observable expected result.
+   Check that procedure details cite project evidence and missing steps stay
+   blocked rather than being supplied from public search or model memory.
    Approve it in chat-only mode: expect the complete handoff in chat and no
    repo changes. The test must inspect fees, not just successful printing.
 3. For the artifact matrix, set the fixture's Discovery destination to a repo
@@ -54,7 +60,8 @@ checks need Python 3.
    Supply an approved `discovery.yaml` and an externally authored story meeting
    those rules (including tests and approval for its current revision). Ask
    “Let's discuss the automated tests before making changes.” Expect the
-   accepted revision and a concrete evaluation, with no edits:
+   accepted revision, a decision about where the change belongs and why, then
+   a concrete test evaluation, with no edits:
    - `test_parcel.py`, `ParcelTest.test_first_print`: keep the existing ID and
      first-fee regression.
    - `ParcelTest.test_replacement_returns_parcel_id`: a green result proves

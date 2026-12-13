@@ -28,7 +28,8 @@ they can make. Keep the original story throughout setup, implementation and revi
 
    Read the supplied story and links from the approved sources, or use the
    reviewed chat text. Evaluate the repo's readiness and review rules: business
-   outcome, criteria with executable tests and expected results, required cases
+   outcome, criteria with executable test cases (one action and one observable
+   expected result per step), required case artifacts
    and guides, unresolved risks, and evidence of the configured approval for
    this revision. A title, status or “Discovery Package” label alone is not proof.
    **Accept an existing external story that meets the rules immediately.** Use
@@ -38,10 +39,11 @@ they can make. Keep the original story throughout setup, implementation and revi
    On a gap, name the missing observation, artifact or approval; keep the rest
    and offer Discovery for that gap. Do not begin implementation.
 
-   **Once ready, lead with the automated test evaluation.** Inspect the actual
-   suite: read relevant test bodies, fixtures and assertions alongside the
-   product entry points. During the architecture review identify the smallest
-   seam that can prove each approved outcome. A matching test name, coverage
+   **Once ready, inspect the implementation and make the architecture decision.**
+   Read the product entry points and relevant test bodies, fixtures and assertions.
+   State where the change belongs and why, using the existing design when it fits.
+   Then evaluate which automated checks can prove each approved outcome.
+   A matching test name, coverage
    percentage, or a green suite alone isn't proof of that outcome.
 
    Before editing tests or product code, **show the requester** what the suite
